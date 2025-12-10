@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Article</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Create New Article</h1>
+
+<form action="/articles" method="POST">
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="body" placeholder="Article text..." rows="8" required></textarea>
+
+    <button type="submit">Publish</button>
+</form>
+
+<p><a href="/articles">Back to articles</a></p>
+
+</body>
+</html>

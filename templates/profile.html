@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>{{ user.full_name }}</h1>
+
+<p>Email: <b>{{ user.email }}</b></p>
+<p>User ID: {{ user.id }}</p>
+
+<h2>Articles</h2>
+
+{% if articles %}
+<ul>
+    {% for a in articles %}
+        <li>
+            <a href="/articles/{{ a.id }}">{{ a.title }}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% else %}
+<p>This user has no articles yet.</p>
+{% endif %}
+
+<p><a href="/users">Back to users list</a></p>
+
+<form action="/users/{{ user.id }}/delete" method="POST" style="margin-top:30px;">
+    <button type="submit" style="background:red; color:white; padding:10px;">
+        Delete account
+    </button>
+</form>
+
+
+</body>
+</html>

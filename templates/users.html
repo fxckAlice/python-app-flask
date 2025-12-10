@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Users</h1>
+
+<ul>
+    {% for u in users %}
+    <li>
+        <a href="/users/{{ u.id }}">{{ u.full_name }}</a>
+        ({{ u.email }})
+    </li>
+    {% endfor %}
+</ul>
+
+<p><a href="/">Home</a></p>
+
+</body>
+</html>

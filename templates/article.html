@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ article.title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>{{ article.title }}</h1>
+
+<p><i>By <a href="/users/{{ article.author_id }}">{{ article.author_name }}</a></i></p>
+<p>{{ article.created_at }}</p>
+
+<hr>
+
+<p>{{ article.body }}</p>
+
+<hr>
+
+{% if can_delete %}
+<form method="POST" action="/articles/{{ article.id }}/delete">
+    <button type="submit" style="background:red; color:white;">Delete article</button>
+</form>
+{% endif %}
+
+<p><a href="/articles">Back to articles</a></p>
+
+</body>
+</html>
